@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Το Γαλάτσι μέσα από τα μάτια μας!</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Trebuchet MS", Arial, sans-serif;
+      color: #293044;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(255,255,255,.55) 0 2px, transparent 3px),
+        radial-gradient(circle at 82% 72%, rgba(255,255,255,.4) 0 2px, transparent 3px),
+        #d8e6e2;
+      background-size: 34px 34px, 42px 42px, auto;
+      padding: 32px 18px 48px;
+    }
+    .board {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 34px clamp(18px, 4vw, 48px) 42px;
+      border: 12px solid #9a6844;
+      border-radius: 18px;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.06), transparent 40%),
+        repeating-linear-gradient(8deg, #b98259 0 3px, #b47b53 3px 7px, #bd8963 7px 10px);
+      box-shadow: 0 16px 35px rgba(48, 54, 51, .25), inset 0 0 0 3px rgba(255,255,255,.18);
+    }
+    header { text-align: center; color: #fffdf5; margin-bottom: 30px; }
+    .eyebrow {
+      display: inline-block;
+      padding: 7px 15px;
+      border-radius: 30px;
+      background: rgba(68, 48, 35, .28);
+      font-size: .9rem;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 14px 0 10px;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      line-height: 1.08;
+      text-shadow: 2px 3px 0 rgba(71, 48, 34, .28);
+    }
+    header p { margin: 0 auto; max-width: 650px; font-size: 1.08rem; line-height: 1.5; }
+    .legend {
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 10px;
+      margin: 22px 0 28px;
+    }
+    .legend span {
+      background: rgba(255,255,255,.88); border-radius: 30px;
+      padding: 8px 13px; font-size: .9rem; font-weight: bold;
+      box-shadow: 0 2px 5px rgba(0,0,0,.12);
+    }
+    .notes {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 27px 24px;
+      align-items: start;
+    }
+    .note {
+      min-height: 174px;
+      padding: 32px 20px 20px;
+      position: relative;
+      box-shadow: 3px 7px 12px rgba(35, 29, 22, .22);
+      transform: rotate(var(--tilt, 0deg));
+      transition: transform .2s ease, box-shadow .2s ease;
+      color: #34313a;
+    }
+    .note:hover {
+      transform: rotate(0deg) translateY(-5px);
+      box-shadow: 5px 12px 17px rgba(35, 29, 22, .27);
+    }
+    /* Καρφίτσα πίνακα ανακοινώσεων (Pushpin) */
+    .note::before {
+      content: "";
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #ff7b7b, var(--pin-color, #d9383a) 55%, #8a1c1e 100%);
+      box-shadow:
+        0 4px 5px rgba(25, 20, 15, .42),
+        inset 0 2px 3px rgba(255, 255, 255, .6);
+      z-index: 2;
+    }
+    /* Μεταλλική ακίδα / σκιά καρφίτσας */
+    .note::after {
+      content: "";
+      position: absolute;
+      top: 23px;
+      left: calc(50% + 2px);
+      width: 4px;
+      height: 8px;
+      background: linear-gradient(to bottom, #6e737b, rgba(0, 0, 0, .35));
+      border-radius: 2px;
+      transform: rotate(-28deg);
+      z-index: 1;
+    }
+    .note:nth-child(4n+1) { --pin-color: #e03a3e; }
+    .note:nth-child(4n+2) { --pin-color: #2b7de9; }
+    .note:nth-child(4n+3) { --pin-color: #2fa84f; }
+    .note:nth-child(4n)   { --pin-color: #f0932b; }
+
+    .note .tag {
+      display: inline-block; font-size: .72rem; font-weight: 800;
+      text-transform: uppercase; letter-spacing: .08em;
+      margin-bottom: 12px; opacity: .7;
+    }
+    .note p { margin: 0; font-size: 1.08rem; line-height: 1.55; font-weight: 600; }
+    .big-emoji { font-size: 2rem; line-height: 1; vertical-align: -0.18em; display: inline-block; margin: 0 2px; }
+    .legend .big-emoji { font-size: 1.6rem; }
+    .yellow { background: #ffec91; }
+    .pink { background: #ffc6d8; }
+    .blue { background: #bde8f7; }
+    .green { background: #c9efb9; }
+    .purple { background: #ddccfa; }
+    .orange { background: #ffd1a6; }
+    .note:nth-child(3n+1) { --tilt: -1.7deg; }
+    .note:nth-child(3n+2) { --tilt: 1.4deg; }
+    .note:nth-child(3n) { --tilt: -0.8deg; }
+    footer {
+      text-align: center; color: #fffdf5; margin-top: 35px;
+      font-size: 1rem; line-height: 1.5;
+      text-shadow: 1px 1px 2px rgba(0,0,0,.2);
+    }
+    footer strong { font-size: 1.15rem; }
+    @media (max-width: 760px) {
+      .notes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+      .note { min-height: 165px; }
+    }
+    @media (max-width: 480px) {
+      body { padding: 14px 9px 24px; }
+      .board { border-width: 7px; padding: 25px 14px 30px; }
+      .notes { grid-template-columns: 1fr; gap: 18px; }
+      .note { min-height: auto; padding: 32px 19px 20px; }
+      header p { font-size: 1rem; }
+    }
+    @media print {
+      body { background: white; padding: 0; }
+      .board { box-shadow: none; }
+      .note { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <main class="board">
+    <header>
+      <span class="eyebrow"><span class="big-emoji">📌</span> Οι δικές μας σκέψεις</span>
+      <h1>Το Γαλάτσι μέσα από τα μάτια μας! <span class="big-emoji">🏡</span></h1>
+      <p>Μια μικρή συλλογή από όσα μας αρέσουν και όσα θα θέλαμε να γίνουν καλύτερα στη γειτονιά μας.</p>
+    </header>
+
+    <div class="legend" aria-label="Υπόμνημα">
+      <span><span class="big-emoji">💚</span> Μου αρέσει</span>
+      <span><span class="big-emoji">💭</span> Θα ήθελα να αλλάξει</span>
+    </div>
+
+    <section class="notes" aria-label="Οι γνώμες των παιδιών">
+      <article class="note yellow">
+        <span class="tag"><span class="big-emoji">💚</span> Μου αρέσει</span>
+        <p>«Μου αρέσει που μπορώ να κάνω βόλτες στο Άλσος Βεΐκου και να παίζω με τους φίλους μου!» <span class="big-emoji">🌳</span></p>
+      </article>
+      <article class="note pink">
+        <span class="tag"><span class="big-emoji">💚</span> Μου αρέσει</span>
+        <p>«Χαίρομαι που έχω κοντά μου πλατείες και μέρη για να συναντιέμαι με την παρέα μου.» <span class="big-emoji">🛝</span></p>
+      </article>
+      <article class="note blue">
+        <span class="tag"><span class="big-emoji">💭</span> Θα ήθελα να αλλάξει</span>
+        <p>«Θα ήθελα να υπάρχουν περισσότεροι κάδοι και να κρατάμε τους δρόμους καθαρούς.» <span class="big-emoji">🗑️</span></p>
+      </article>
+      <article class="note green">
+        <span class="tag"><span class="big-emoji">💚</span> Μου αρέσει</span>
+        <p>«Μου αρέσει που στο Γαλάτσι υπάρχουν αθλητικοί χώροι για να παίζουμε μπάσκετ και ποδόσφαιρο!» <span class="big-emoji">⚽</span></p>
+      </article>
+      <article class="note purple">
+        <span class="tag"><span class="big-emoji">💭</span> Θα ήθελα να αλλάξει</span>
+        <p>«Μακάρι να είχε περισσότερα δέντρα και λουλούδια στις γειτονιές μας.» <span class="big-emoji">🌼</span></p>
+      </article>
+      <article class="note orange">
+        <span class="tag"><span class="big-emoji">💚</span> Μου αρέσει</span>
+        <p>«Μου αρέσει που γνωρίζω τους γείτονές μου και συναντάω συμμαθητές μου στη βόλτα.» <span class="big-emoji">😊</span></p>
+      </article>
+      <article class="note blue">
+        <span class="tag"><span class="big-emoji">💭</span> Θα ήθελα να αλλάξει</span>
+        <p>«Θα ήθελα να υπάρχουν πιο ασφαλή πεζοδρόμια για να περπατάμε χωρίς δυσκολία.» <span class="big-emoji">🚶</span></p>
+      </article>
+      <article class="note yellow">
+        <span class="tag"><span class="big-emoji">💚</span> Μου αρέσει</span>
+        <p>«Μου αρέσουν οι γιορτές και οι εκδηλώσεις της πόλης, γιατί περνάμε όμορφα όλοι μαζί!» <span class="big-emoji">🎉</span></p>
+      </article>
+      <article class="note pink">
+        <span class="tag"><span class="big-emoji">💭</span> Θα ήθελα να αλλάξει</span>
+        <p>«Δεν μου αρέσει η πολλή φασαρία και η ασχήμια στους δρόμους λόγω των έργων για το μετρό.» <span class="big-emoji">🚧</span></p>
+      </article>
+      <article class="note green">
+        <span class="tag"><span class="big-emoji">💚</span> Μου αρέσει</span>
+        <p>«Το Γαλάτσι είναι η γειτονιά μου και νιώθω όμορφα γιατί εδώ είναι το σπίτι μου και οι φίλοι μου!» <span class="big-emoji">🏡</span><span class="big-emoji">❤️</span></p>
+      </article>
+      <article class="note orange">
+        <span class="tag"><span class="big-emoji">💭</span> Θα ήθελα να αλλάξει</span>
+        <p>«Θα ήθελα περισσότερους χώρους όπου μπορούν να παίζουν με ασφάλεια όλα τα παιδιά.» <span class="big-emoji">🧒</span><span class="big-emoji">👧</span></p>
+      </article>
+      <article class="note purple">
+        <span class="tag"><span class="big-emoji">💚</span> Μου αρέσει</span>
+        <p>«Μου αρέσει που στο Γαλάτσι υπάρχουν πολλά μαγαζιά για φαγητό και μπορούμε να διαλέξουμε πού θα πάμε!» <span class="big-emoji">🍕</span><span class="big-emoji">🍔</span></p>
+      </article>
+    </section>
+
+    <footer>
+      <strong>Η πόλη μας, η φωνή μας! <span class="big-emoji">💬</span></strong><br>
+      Με μικρές ιδέες μπορούμε να κάνουμε το Γαλάτσι ακόμα καλύτερο!
+    </footer>
+  </main>
+</body>
+</html>
